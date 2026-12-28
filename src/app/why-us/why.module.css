@@ -1,0 +1,202 @@
+
+.root {
+  background:linear-gradient(115deg,var(--beige),var(--surface) 73%);
+}
+
+.stage {
+  padding:135px max(6vw,calc(50% - 555px)) 60px;
+}
+
+.stage h1 {
+  font-size:clamp(42px,5vw,78px);
+  font-weight:650;
+  line-height:1.1;
+  letter-spacing:-.055em;
+  text-align:center;
+}
+
+.model {
+  width:min(100%,52vh);
+  margin:auto;
+  filter:drop-shadow(0 16px 12px #63361921);
+}
+
+.stage article {
+  border:0;
+  padding:26px 0;
+  display:block;
+}
+
+.stage article:nth-child(4) h2 {
+  font-size:clamp(27px,3.74vw,62px);
+}
+.stage article h2 {
+  font-size:clamp(36px,4.1vw,68px);
+  font-weight:680;
+  line-height:1.09;
+  max-width:14ch;
+  letter-spacing:-.055em;
+}
+
+.stage article p {
+  font-size:clamp(17px,1.47vw,22px);
+  max-width:35ch;
+  line-height:1.65;
+  margin-top:14px;
+  color:var(--slate);
+}
+
+.step {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  color:var(--slate);
+  margin-bottom:22px;
+  font-weight:600;
+  letter-spacing:.08em;
+}
+
+.step svg {
+  width:50px;
+  stroke-width:2.5;
+  stroke:var(--ink);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+}
+
+.step:before {
+  content:"";
+  height:1px;
+  width:50px;
+  background:var(--brand);
+  order:1;
+}
+
+.step span {
+  order:2;
+  font-size:14px;
+}
+
+.track {
+  display:none;
+}
+
+
+.root[data-live] {
+  height:340svh;
+}
+
+.root[data-live] .stage {
+  background:radial-gradient(ellipse 45% 55% at 0 84%,#f39a68 0%,transparent 94%),linear-gradient(115deg,var(--beige) 10%,var(--surface) 73%);
+  position:sticky;
+  top:0;
+  height:100svh;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  padding:clamp(115px,17svh,190px) max(6vw,calc(50% - 555px)) 6svh;
+}
+
+.root[data-live] .scene {
+  display:grid;
+  grid-template-columns:48% 46%;
+  gap:6%;
+  align-items:center;
+}
+
+.root[data-live] .model {
+  width:100%;
+  max-height:52svh;
+}
+
+.root[data-live] .items {
+  display:grid;
+}
+
+.root[data-live] article {
+  grid-area:1/1;
+  align-self:center;
+}
+
+.root[data-live] .track {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.track i {
+  height:3px;
+  width:42px;
+  background:#30323626;
+}
+
+.track b {
+  display:block;
+  background:var(--brand);
+  height:100%;
+}
+
+.track svg {
+  width:23px;
+  margin-left:12px;
+}
+
+@media(max-width:740px) {
+  
+.stage {
+  padding:110px 7% 40px;
+}
+
+.root[data-live] .stage {
+  padding:100px 7% 4svh;
+}
+
+.root[data-live] .scene {
+  grid-template-columns:100%;
+  grid-template-rows:49% 51%;
+  gap:0;
+  min-height:0;
+  padding-top:2svh;
+}
+
+.root[data-live] .model {
+  height:100%;
+  max-height:31svh;
+}
+.stage article:nth-child(4) h2 {
+  font-size:clamp(26px,8vw,40px);
+}
+
+.stage article {
+  padding:16px 0;
+}
+
+.step {
+  margin-bottom:12px;
+}
+.step svg {
+  width:36px;
+}
+
+.stage article p {
+  line-height:1.5;
+  font-size:16px;
+}
+
+.stage article h2 {
+  font-size:clamp(29px,8.6vw,40px);
+}
+
+;
+}
+
+
+.step circle, .step [data-accent] {
+  stroke:var(--brand);
+}
+
+.root:not([data-live]) .items {
+  max-width:36rem;
+  margin:auto;
+}

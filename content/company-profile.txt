@@ -1,0 +1,18 @@
+Source: https://navituschemicals.co.in/company-profile.html (downloaded 2026-12-27)
+Page: Company Profile
+Note: The live HTML repeats the header and contains two extra footer variants after </html>. Only the page content is listed here.
+
+=== HERO ===
+Company Profile
+
+=== CONTENT ===
+Company profile
+
+Navitus Chemicals Private Limited, founded in 2019, is recognized as a premier manufacturer of specialty chemicals, known for its commitment to innovation and quality across multiple industries. The company offers a diverse portfolio of specialty chemicals tailored for various applications, ensuring top-tier performance and sustainability.
+
+We have boosted our capabilities to maintain the leading edge in the industry & earn the loyalty of our customers. Our chemists, engineers and industry experts partner with our customers to continually improve their operations so they can run even more efficiently, even more effectively, whatever comes next.
+
+We are not just meeting today's needs but preparing for tomorrow's challenges. Our forward-thinking approach and strategic investments ensure that we remain agile and adaptable, ready to meet the demands of a dynamic and evolving industry.
+
+Hero image alt text on live site: "Directors" (image: company-profile.jpeg)
+Content image alt text on live site: "Company profile" (image: profile.webp)

@@ -1,0 +1,30 @@
+Source: https://navituschemicals.co.in/our-product.html (downloaded 2026-12-27)
+Page: Our Product
+Note: Live HTML shows a table with 10 rows only, while the pager text says "Showing 1 to 10 of 28 entries".
+Rows 11-28 are NOT present in the HTML, its only script, the Wayback Machine capture or the Common Crawl capture. They must be supplied by the site owner before the Product page is built. Do not invent them.
+
+=== PAGE TEXT ===
+Following are the products list are in planning:
+10
+entries per page
+Search:
+Sr. No.
+Product
+Annual Capacity (MTPA)
+Therapeutic Uses
+Rows 1-10 (as in live HTML; UTF-8 mojibake "â€“" in row 1 is an en dash "–")
+1. | (2,7-Dichloro-9H-fluoren-4-yl) – Oxirane | 288 | Lumefentrine Intermediate
+2. | 7-Ethyl trytophol | 120 | Etodolac starting Material
+3. | 4-n-butyl resorcinol | 12 | De-pigmenting agent used in Cosmetics
+4. | 4,7-Dichloroquinoline | 120 | Starting material of Chloroquine & Hydroxychloroquine
+5. | 5-Chloro-2-Pentanone | 72 | Side chain material of Chloroquine & Hydroxychloroquine
+6. | Cetyl ethyldimonium ethosulphate | 36 | Surfactant used in Hand sanitizers.
+7. | (2S,3S)-1,2-Epoxy-3-(Boc-amino)-4-phenylbutane | 48 | Darunavir Intermediate
+8. | (2R, 3S)-1,2-Epoxy-3-(Boc-amino)-4-phenylbutane | 48 | Atazanavir Intermediate
+9. | tert-Butyl(2S,3R)-3-hydroxy-4-(N-isobutyl-4-nitrophenyl sulfonamido)-1-phenylbutan-2-ylcarbamate (BOC- nitro) | 60 | Darunavir Intermediate
+10. | 2-Carboxy benzaldehyde | 36 | Hydralazine starting material
+Edit
+Showing 1 to 10 of 28 entries
+1
+2
+3

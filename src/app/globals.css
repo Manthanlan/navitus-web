@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+/* Cover Home while React connects the intro. If scripts fail, reveal Home automatically. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not(:has(:target)) [data-intro][data-pending] {
+    display: grid;
+    background: var(--beige);
+    animation: release-intro .2s 2s forwards;
+  }
+
+  [data-intro][data-pending] > * {
+    visibility: hidden;
+  }
+}
+
+@keyframes release-intro {
+  to { opacity: 0; }
+}
+
+:root {
+  --beige: #d8d6c9;
+  --brand: #e65416;
+  --ink: #303236;
+  --slate: #52555a;
+  --surface: #f5f5f5;
+  --background: var(--surface);
+  --muted: var(--slate);
+  --line: var(--beige);
+  --accent: #a3370b;
+  --accent-strong: #872b06;
+  --accent-soft: #fae4d9;
+}
+
+@theme inline {
+  --color-beige: var(--beige);
+  --color-brand: var(--brand);
+  --color-slate: var(--slate);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-canvas: var(--background);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-highlight: var(--beige);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(48 50 54 / 0.04), 0 10px 30px -18px rgb(48 50 54 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(48 50 54 / 0.05), 0 20px 40px -22px rgb(48 50 54 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 7rem;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--ink);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #ffd1b8;
+    color: var(--ink);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 0.35rem;
+  }
+
+  /* Focus rings on charcoal surfaces need a light outline to stay visible. */
+  .on-dark :where(a, button, [tabindex]):focus-visible,
+  .on-dark:where(a, button):focus-visible {
+    outline-color: var(--beige);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Shared page gutter: 20px → 32px → 40px, capped at 1280px of content. */
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: min(5vw, 1.25rem);
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Decorative engineering grid used on charcoal sections. Purely presentational. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bg-grid-fade {
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 15%, transparent 78%);
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 15%, transparent 78%);
+  }
+
+  /* Keyboard-only shortcut past the navigation. */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--ink);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* Mobile menu panel: transform + opacity only. */
+  .animate-menu-in {
+    animation: menu-in 0.2s ease-out both;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass-header {
+  position: fixed;
+  z-index: 50;
+  inset: clamp(.75rem, 2vw, 1.75rem) 0 auto;
+  margin-inline: auto;
+  width: min(94%, 75rem);
+  padding: .55rem .7rem .55rem clamp(1rem, 2vw, 2rem);
+  border-radius: 99rem;
+}
+
+/* Blur the page behind the bar without clipping the dropdown panels. */
+.glass-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(115deg, #ffffff50, #ffffff0a 30%, #ffffff25 62%, #ffffff06),
+    rgb(245 245 245 / .25);
+  -webkit-backdrop-filter: blur(19px) saturate(150%);
+  backdrop-filter: blur(19px) saturate(150%);
+  box-shadow:
+    inset 0 1.5px 1px #ffffffdc,
+    inset 0 -1px 1px #ffffff8c,
+    inset 1px 0 1px #ffffff65,
+    inset -1px 0 1px #ffffff57,
+    0 1px 2px #30323612,
+    0 9px 26px #30323614;
+}
+
+.glass-header[data-scrolled]::before {
+  background-color: rgb(242 239 228 / .71);
+}
+
+.glass-header :is(#mobile-menu, #about-menu) {
+  background: rgb(245 243 235 / .85);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid #ffffff9c;
+}
+
+.glass-header nav[aria-label="Primary"] > ul > li > :is(a, button) {
+  border-radius: 999px;
+  font-size: .78rem;
+}
+
+.glass-header :is(a[href="/contact-us"], button[aria-controls="mobile-menu"]) {
+  box-shadow: inset 0 1px 2px #ffffff80, inset 0 -1px 1px #ffffff42, 0 2px 6px #30323619;
+}
+
+.glass-header nav[aria-label="Primary"] > ul > li > :is(a,button):not([href="/contact-us"]):hover {
+  background: rgb(245 245 245 / .52);
+  color: var(--ink);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-header::before, .glass-header[data-scrolled]::before,
+  .glass-header :is(#mobile-menu, #about-menu) {
+    background: #ebeae2;
+  }
+}
+
+
+.earth-gradient {  background: radial-gradient(ellipse 55% 68% at 16% 108%, var(--brand) 8%, #e65416bd 32%, #e6541630 70%, transparent), var(--beige);}.hero {  position: relative;  display: grid;  align-items: center;  min-height: 100svh;  padding-block: 9rem 8rem;  text-align: center;}.hero h1 {  font-size: clamp(2.1rem, 5.16vw, 4.75rem);  max-width: 14.8em;}.scroll-arrow {  position: absolute;  bottom: 5%;  left: calc(50% - 1.5rem);}.contact {  display: inline-flex;  align-items: center;  justify-content: center;  gap: 1.6rem;  border-radius: 99rem;  padding: .95rem 1.6rem;  font-size: .8125rem;  font-weight: 750;}.contact svg { transition: transform .25s ease-out; }.contact:hover svg { transform: translate(.18rem,-.18rem); }.welcome {  display: grid;  align-items: center;  min-height: 100svh;  padding-block: clamp(7rem, 19svh, 12rem) 5rem;  scroll-margin-top: -7rem;}.welcome h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
+
+
+.liquid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero > .wrap, .welcome > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.scroll-arrow { z-index: 1; }
+.hero > .wrap:focus-within, [data-hero-details]:focus-within, .scroll-arrow:focus-visible,
+.welcome .contact:focus-visible { opacity: 1 !important; }
+@media (max-width: 639px) {  .earth-gradient { background-size: 150% 100%; }  .hero p { color: var(--ink); }  .hero { padding-block: 8rem 9rem; }  .scroll-arrow { bottom: 7%; }}@media (prefers-reduced-motion: reduce) {  .group:hover svg, .group:hover img, .group:hover span, .group:hover {    translate: none;    scale: none;  }  .contact:hover svg { transform: none; }}
