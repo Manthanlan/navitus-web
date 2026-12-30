@@ -17,7 +17,8 @@ export const site = {
   tagline:
     "Navitus Chemicals Private Limited offers a wide array of specialty chemicals.",
   copyright:
-    "Copyright \u00A9 2024 Navitus Chemicals Private Limited. Powered by Roy Informatics Pvt. Ltd.",
+    "All Right Reserved \u00A9 2026 Navitus Chemicals Private Limited.",
+  credit: "Powered by Glowmint",
   registeredOffice: {
     label: "Registered Office",
     lines: [

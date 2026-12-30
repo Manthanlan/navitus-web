@@ -12,7 +12,7 @@ export default function VisionMission() {
   return (
     <section
       aria-label="Vision, goals and mission"
-      className="bg-canvas py-16 sm:py-20 lg:py-24"
+      className="py-16 sm:py-20 lg:py-24"
     >
       <div className="wrap">
         <ul className="grid gap-6 lg:gap-10">

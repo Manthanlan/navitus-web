@@ -49,7 +49,7 @@ export default function Hero() {
   return (
     <div ref={root}>
       <ReactionIntro />
-      <section className="hero earth-gradient">
+      <section id="hero" className="hero earth-gradient">
         <div className="wrap">
           <svg aria-hidden="true" width="76" height="26" viewBox="0 0 76 26" className="mx-auto mb-10 text-brand">
             <path data-bond d="M4 19 26 7 49 20 72 7" stroke="currentColor" strokeWidth="2" fill="none" />

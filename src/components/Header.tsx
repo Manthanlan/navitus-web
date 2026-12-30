@@ -133,7 +133,7 @@ export default function Header() {
         className="glass-header"
       >
         <div className="flex items-center justify-between gap-2">
-          <Link href="/" className="inline-flex shrink-0 items-center" onClick={closeMenus}>
+          <Link href="/#hero" className="inline-flex shrink-0 items-center" onClick={closeMenus}>
             <Image
               src="/images/navitus.svg"
               alt="Navitus Chemicals Private Limited"

@@ -35,6 +35,16 @@ function autoCompleteWave(trigger: ScrollTrigger, hero: Element) {
     });
   };
 
+  // A logo click takes precedence over an in-flight trip to Welcome.
+  const logo = document.querySelector<HTMLAnchorElement>('header a[href="/#hero"]');
+  logo?.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    travel?.kill();
+    travel = undefined;
+    previous = 0;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, { signal });
+
   const arrow = hero.querySelector(".scroll-arrow");
   arrow?.addEventListener("click", (event) => {
     if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;

@@ -8,9 +8,13 @@ import { home } from "@/content/pages";
  */
 export default function AboutSection() {
   return (
-    <section className="bg-surface py-16 sm:py-20 lg:py-24">
+    <section className="py-16 sm:py-20 lg:py-24">
       <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-7">
+        <Reveal className="relative isolate lg:col-span-7">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-surface blur-lg"
+          />
           <span
             aria-hidden="true"
             className="mb-6 block h-1 w-14 rounded-full bg-accent"

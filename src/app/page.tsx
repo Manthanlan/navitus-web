@@ -4,6 +4,7 @@ import Achievements from "@/components/Achievements";
 import Hero from "@/components/Hero";
 import VisionMission from "@/components/VisionMission";
 import WelcomeStrip from "@/components/WelcomeStrip";
+import ChemistryBackdrop from "@/components/ChemistryBackdrop";
 import { home } from "@/content/pages";
 
 export const metadata: Metadata = {
@@ -16,8 +17,11 @@ export default function HomePage() {
     <>
       <Hero />
       <WelcomeStrip />
-      <AboutSection />
-      <VisionMission />
+      <div className="relative isolate bg-surface">
+        <ChemistryBackdrop />
+        <AboutSection />
+        <VisionMission />
+      </div>
       <Achievements />
     </>
   );

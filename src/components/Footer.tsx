@@ -60,8 +60,19 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="wrap py-6 text-center text-sm leading-relaxed text-beige">
-          {site.copyright}
+        <div className="wrap flex flex-wrap items-center justify-center gap-x-1 gap-y-2 py-4 text-center text-sm leading-relaxed text-beige">
+          <span>{site.copyright}</span>
+          <span className="inline-flex items-center gap-3">
+            {site.credit}
+            <Image
+              src="/images/glowmint.webp"
+              alt=""
+              width={942}
+              height={865}
+              sizes="44px"
+              className="h-auto w-[44px] rounded-lg"
+            />
+          </span>
         </div>
       </div>
     </footer>

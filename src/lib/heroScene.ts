@@ -89,7 +89,8 @@ function diffusion(c: CanvasRenderingContext2D, time: number) {
   glow(c, 613, 294, 605, 365, "#e1ded1", "#d8d6c9de", "#d8d6c900");
 }
 
-export function createHeroScene(c: CanvasRenderingContext2D) {
+export function createHeroScene(c: CanvasRenderingContext2D, placement: "hero" | "content" = "hero") {
+  const content = placement === "content";
   const glass = sphere("glass");
   const orange = sphere("orange");
   const bubble = sphere("bubble");
@@ -151,13 +152,23 @@ export function createHeroScene(c: CanvasRenderingContext2D) {
     c.globalAlpha = 1 - smooth((progress - .1) / .68);
     wash.clearRect(0, 0, 1280, 720);
     diffusion(wash, time);
+    c.save();
+    if (content) c.globalAlpha *= .24;
     c.drawImage(layer, 0, 0, width, height);
+    c.restore();
 
     // On phones the heading spans the viewport. Frame it from opposite corners.
     const size = compact ? Math.min(width / 920, height / 1850) : scale;
-    const inset = compact ? width * .11 : width * .071;
-    molecule(inset, compact ? height * .19 : height * .468, size * .82, 1, time, release);
-    molecule(width - inset, compact ? height * .81 : height * .59, size * .92, -1, time, release);
+    if (content) {
+      // Anchor the clusters in the outer margins of the 80rem content wrapper.
+      const inset = Math.max(width * .045, (width - 1280) / 4);
+      molecule(inset, height * .72, size * .65, 1, time, release);
+      molecule(width - inset, height * .31, size * .74, -1, time, release);
+    } else {
+      const inset = compact ? width * .11 : width * .071;
+      molecule(inset, compact ? height * .19 : height * .468, size * .82, 1, time, release);
+      molecule(width - inset, compact ? height * .81 : height * .59, size * .92, -1, time, release);
+    }
 
     field.forEach(({ x, y, size, speed, phase }, i) => {
       const px = x * 1320 + 44 * cos(time + phase * 24);
