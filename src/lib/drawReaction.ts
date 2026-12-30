@@ -29,7 +29,7 @@ export function drawReaction(ctx: CanvasRenderingContext2D, p: number) {
   const ink = "#303236";
   const orange = "#e65416";
   ctx.setTransform(sx, 0, 0, sy, 0, 0);
-  ctx.clearRect(0, 0, 1280, 720);
+  // The wave is composited over the animated hero on the same canvas.
   const layers = [ink, ctx.createLinearGradient(0, 0, 1280, 0), ctx.createLinearGradient(0, 0, 1280, 0)] as const;
   ["#d8d6c9", orange, "#52555a", orange, "#d8d6c9"].forEach((color, i) => {
     layers[1].addColorStop(i / 4, color);

@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { completeStorySteps } from "@/lib/completeStorySteps";
 import { Droplet, shapes } from "./Droplet";
 import styles from "./quality.module.css";
 
@@ -86,7 +87,11 @@ export default function QualityJourney() {
         });
         timeline.from(find("[data-air]"), { y: 48, duration: 0.85 }, 2.55);
 
-        return () => { delete section.dataset.live; };
+        const disconnect = completeStorySteps(timeline.scrollTrigger!, principles.length);
+        return () => {
+          disconnect();
+          delete section.dataset.live;
+        };
       },
     );
     return () => media.revert();

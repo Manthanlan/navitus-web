@@ -76,4 +76,7 @@ export default function Hero() {
         <a href="#welcome" aria-label="Scroll to welcome" className="scroll-arrow grid size-12 place-items-center">
           <ArrowRightIcon className="size-7 rotate-90" />
         </a>
-      </section>    </div>  );}
+      </section>
+    </div>
+  );
+}

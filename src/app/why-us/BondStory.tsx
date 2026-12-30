@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { completeStorySteps } from "@/lib/completeStorySteps";
 import styles from "./why.module.css";
 
 export default function BondStory({ children }: { children: ReactNode }) {
@@ -50,7 +51,11 @@ export default function BondStory({ children }: { children: ReactNode }) {
           ease: "none",
         }, 0);
 
-        return () => { delete section.dataset.live; };
+        const disconnect = completeStorySteps(timeline.scrollTrigger!, articles.length - 1);
+        return () => {
+          disconnect();
+          delete section.dataset.live;
+        };
       },
     );
     return () => media.revert();
