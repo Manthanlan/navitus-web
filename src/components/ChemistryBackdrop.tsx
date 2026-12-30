@@ -30,7 +30,7 @@ export default function ChemistryBackdrop() {
         scene(elapsed, 0, width, height);
       };
 
-      // Only paint while the light part of Home is on screen.
+      // Only paint while the backdrop is on screen.
       const sync = () => {
         if (visible && !document.hidden) gsap.ticker.add(draw);
         else gsap.ticker.remove(draw);

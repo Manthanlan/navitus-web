@@ -1,10 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { drawReaction, smooth } from "@/lib/drawReaction";
 import { createHeroScene } from "@/lib/heroScene";
-import type { ScrollTrigger } from "@/lib/gsap";
 
 // Move the viewport and let the existing scrubbed timeline draw the wave.
 // Only the gap between the hero and Welcome gets an automatic destination.
@@ -17,7 +16,7 @@ function autoCompleteWave(trigger: ScrollTrigger, hero: Element) {
   const finish = (down: boolean) => {
     if (travel || trigger.end <= trigger.start) return;
     const position = {
-      progress: gsap.utils.clamp(0, 1, (window.scrollY - trigger.start) / (trigger.end - trigger.start)),
+      progress: (window.scrollY - trigger.start) / (trigger.end - trigger.start),
     };
     const target = down ? 1 : 0;
     travel = gsap.to(position, {
@@ -27,6 +26,7 @@ function autoCompleteWave(trigger: ScrollTrigger, hero: Element) {
       onUpdate: () => {
         const top = trigger.start + (trigger.end - trigger.start) * position.progress;
         window.scrollTo({ top: Math.round(top), behavior: "instant" });
+        ScrollTrigger.update();
       },
       onComplete: () => {
         previous = window.scrollY;
@@ -57,7 +57,11 @@ function autoCompleteWave(trigger: ScrollTrigger, hero: Element) {
     if (event.target instanceof Element && event.target.closest("#mobile-menu, #about-menu")) return;
     const down = event.deltaY > 0;
     const boundary = down ? trigger.start : trigger.end;
-    if (!travel && Math.abs(window.scrollY - boundary) > 1) return;
+    // Catch a wheel step that would otherwise jump past the top of Welcome.
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const gap = window.scrollY - boundary;
+    const crossing = !down && gap > 0 && gap <= Math.min(-event.deltaY * unit, innerHeight * .25);
+    if (!travel && Math.abs(gap) > 1 && !crossing) return;
     if (event.cancelable) event.preventDefault();
     finish(down);
   }, { signal, passive: false });
@@ -102,7 +106,7 @@ export default function LiquidTransition() {
       let running = false;
       const render = () => {
         const p = state.progress;
-        canvas.hidden = p >= 1;
+        if (canvas.hidden !== (p >= 1)) canvas.hidden = p >= 1;
         if (canvas.hidden) return;
         ctx.resetTransform();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -116,13 +120,19 @@ export default function LiquidTransition() {
         render();
       };
       const sync = () => {
-        const active = !document.hidden && state.progress < .78;
+        // Throttle only idle molecules. During travel the timeline owns every frame.
+        const active = !document.hidden && state.progress === 0;
         if (active !== running) {
           running = active;
           if (active) gsap.ticker.add(tick);
           else gsap.ticker.remove(tick);
         }
-        if (!running) render();
+        if (!document.hidden) {
+          const now = gsap.ticker.time;
+          elapsed += Math.min(now - lastFrame, .06);
+          lastFrame = now;
+          render();
+        }
       };
       document.addEventListener("visibilitychange", sync);
       const resize = () => {
@@ -158,11 +168,11 @@ export default function LiquidTransition() {
         .to(hero.querySelector("[data-hero-details]"), { opacity: 0, duration: .15, ease: smooth }, .09)
         .to(hero.querySelector(".scroll-arrow"), { opacity: 0, duration: .11, ease: smooth }, 0)
         // Leave the next section in normal flow until the hero controls are clear.
-        .fromTo(copy, { y: 0 }, { y: () => -.43 * window.innerHeight, duration: .21 }, .36)
+        .fromTo(copy, { y: 0 }, { y: () => -.30 * window.innerHeight, duration: .21 }, .36)
         .to(copy, { y: 0, duration: .43, ease: "none" }, .57)
         .fromTo(welcome.querySelectorAll("h2, .contact"),
           { opacity: 0, y: 55 }, { opacity: 1, y: 0, duration: .24, ease: smooth }, .57)
-        .to(cards, { opacity: 1, y: 0, stagger: .026, duration: .13, ease: smooth }, .73);
+        .to(cards, { opacity: 1, y: 0, stagger: { amount: .10 }, duration: .17, ease: smooth }, .73);
 
       const disconnect = autoCompleteWave(tl.scrollTrigger!, hero);
       return () => {

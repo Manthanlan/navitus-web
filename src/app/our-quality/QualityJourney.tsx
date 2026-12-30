@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import ChemistryBackdrop from "@/components/ChemistryBackdrop";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { completeStorySteps } from "@/lib/completeStorySteps";
@@ -99,7 +100,8 @@ export default function QualityJourney() {
 
   return (
     <div ref={root} className={styles.root}>
-      <div className={styles.stage}>
+      <div className={`${styles.stage} relative isolate`}>
+        <ChemistryBackdrop />
         <div className={styles.intro} data-panel="">
           <h1>Our Quality</h1>
           <p>The company presents quality as a promise rather than only a standard.</p>

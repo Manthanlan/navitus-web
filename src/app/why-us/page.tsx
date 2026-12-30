@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import BondStory from "./BondStory";
+import ChemistryBackdrop from "@/components/ChemistryBackdrop";
 import styles from "./why.module.css";
 
 export const metadata: Metadata = { title: "Why Us" };
@@ -133,7 +134,8 @@ function Molecule() {
 export default function WhyUsPage() {
   return (
     <BondStory>
-      <div className={styles.stage}>
+      <div className={`${styles.stage} relative isolate`}>
+        <ChemistryBackdrop />
         <h1>Why Us</h1>
         <div className={styles.scene}>
           <Molecule />
